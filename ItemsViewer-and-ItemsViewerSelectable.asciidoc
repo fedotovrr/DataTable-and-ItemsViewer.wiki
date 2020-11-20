@@ -1,5 +1,7 @@
 # What is it for
 
+Control for collection view
+
 * only single mode with virtualization
 * solution to the problem of lack of virtualization, if ScrollViewer.CanContentScroll="False"
 * no buffer for selected items if you item base on ViewItem and ViewItemCollection
