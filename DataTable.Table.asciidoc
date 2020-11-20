@@ -1,0 +1,92 @@
+# What is it
+
+Dynamic table control
+
+* Edit and multiedit cells
+* Drag and drop rows
+* Copy and paste rows
+* Parse text from clipboard with conversion to element
+* Undo and Redo buffer
+* Filter and sort rows
+* Create user filters
+* Searcher and replacer
+* Dynamic row content and dynamic user content in cells
+
+# Sample
+
+image::https://static.wixstatic.com/media/b1e73a_f0612560a38648458adaa721395a7e70~mv2.png[Table]
+
+[source,xaml]
+----
+<Window x:Class="testtable.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:table="clr-namespace:DataTable;assembly=DataTable"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="350" Width="525">
+    <Grid Margin="2">
+        <table:Table x:Name="biglist" SelectionMode="Extended"/>
+    </Grid>
+</Window>
+----
+
+[source,C#]
+----
+using System;
+using System.Windows;
+using System.Collections.ObjectModel;
+using DataTable;
+using ItemsViewer;
+
+namespace testtable
+{
+    public partial class MainWindow : Window
+    {
+        ObservableCollection<Item> items = new ObservableCollection<Item>();
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            for (int i = 0; i < 100; i++)
+            {
+                Item item = new Item { Name = i.ToString() };
+                items.Add(item);
+                for (int j = 0; j < 2; j++)
+                    item.Children.Add(new Item() { Name = $"{i} {j}", Info = "Child" });
+            }
+            biglist.ItemsSource = items;
+            biglist.Header.SetText("Name", "Info");
+            biglist.TrySort = true;
+            biglist.TryFilter = true;
+        }
+
+
+        [Serializable]
+        public class Item : ViewItemCollection,  ITableRow
+        {
+            public string Name { get; set; }
+
+            public string Info { get; set; }
+
+            public string[] GetEditValues(int column)
+            {
+                if (column == 0) return new string[] { "variant 1", "variant 2" };
+                else return null;
+            }
+
+            public CellInfo[] GetRowInfo()
+            {
+                return new CellInfo[] { new CellInfo { Value = Name }, new CellInfo { Value = Info, MultiEdit = true } };
+            }
+
+            public void SetValue(int column, string value)
+            {
+                if (column == 0)  Name = value;
+                else if (column == 1) Info = value;
+            }
+        }
+    }
+}
+----
