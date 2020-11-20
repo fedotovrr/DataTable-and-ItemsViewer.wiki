@@ -1,6 +1,4 @@
-# ItemsViewer and ItemsViewerSelectable
-
-Control for collection view
+# What is it for
 
 * only single mode with virtualization
 * solution to the problem of lack of virtualization, if ScrollViewer.CanContentScroll="False"
