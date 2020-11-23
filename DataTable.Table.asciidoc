@@ -23,7 +23,7 @@ image::https://static.wixstatic.com/media/b1e73a_f0612560a38648458adaa721395a7e7
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:table="clr-namespace:DataTable;assembly=DataTable"
+        xmlns:table="clr-namespace:DataTable;assembly=DataTable-and-ItemsViewer"
         mc:Ignorable="d"
         Title="MainWindow" Height="350" Width="525">
     <Grid Margin="2">
@@ -58,8 +58,25 @@ namespace testtable
             }
             biglist.ItemsSource = items;
             biglist.Header.SetText("Name", "Info");
-            biglist.TrySort = true;
-            biglist.TryFilter = true;
+
+
+            //Other settings
+            //biglist.DragDropOptions.DropType = DragDropOptions.DropTypes.Full;
+            //biglist.DragDropOptions.IsDropFiles = false;
+            //biglist.DragDropOptions.IsDrag = true;
+            //biglist.PasteOptions.PasteType = PasteOptions.PasteTypes.InLevel;
+            //biglist.PasteOptions.PasteObject = true;
+            //biglist.PasteOptions.ParseText = false;
+            //biglist.CopyOptions.SetClipboardObject = true;
+            //biglist.CopyOptions.SetClipboardText = true;
+            //biglist.TrySort = true;
+            //biglist.TryFilter = false;
+            //biglist.IsUndoRedo = true;
+            //biglist.IsRemove = true;
+            //biglist.IsCreateNewItems = true;
+            //biglist.SelectionMode = SelectionMode.Extended;
+            //biglist.SearchControl.IsSearch = false;
+            //biglist.SearchControl.IsReplace = false;
         }
 
 
