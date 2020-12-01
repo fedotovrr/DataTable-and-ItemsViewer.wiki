@@ -8,7 +8,6 @@ Dynamic table control
 * Parse text from clipboard with conversion to element
 * Undo and Redo buffer
 * Filter and sort rows
-* Create user filters
 * Searcher and replacer
 * Dynamic row content and dynamic user content in cells
 
